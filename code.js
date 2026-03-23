@@ -23,14 +23,19 @@
         osc.stop(ctx.currentTime + 0.5);
     }
 
-    // Step 1: 從 #GradeDetail 取得所有區域編號
-    const gradeDetail = document.getElementById('GradeDetail');
+    // Step 1: 從 #SeatGradeInfo > #GradeDetail 取得所有區域編號
+    const seatGradeInfo = document.getElementById('SeatGradeInfo');
+    if (!seatGradeInfo) {
+        alert('找不到 id=SeatGradeInfo 的元素！');
+        return;
+    }
+    const gradeDetail = seatGradeInfo.querySelector('#GradeDetail');
     if (!gradeDetail) {
-        alert('找不到 id=GradeDetail 的元素！');
+        alert('在 #SeatGradeInfo 內找不到 id=GradeDetail 的元素！');
         return;
     }
 
-    const anchorLinks = gradeDetail.querySelectorAll('td li a');
+    const anchorLinks = seatGradeInfo.querySelectorAll('li a');
     const zoneIds = [];
 
     anchorLinks.forEach(a => {
