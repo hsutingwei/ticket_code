@@ -62,7 +62,7 @@
         fnBlockSeatUpdate('', '', zoneId);
 
         // 等待畫面更新（視網站速度可調整）
-        await delay(1500);
+        await delay(350);
 
         // Step 3: 掃描所有 class=SeatR 的 span
         const seats = document.querySelectorAll('span.SeatR');
