@@ -31,45 +31,47 @@
         const style = window.getComputedStyle(captchaLayer);
         if (style.display !== 'block') return;
 
-        console.log('偵測到驗證碼滑塊，嘗試自動拖拉...');
+        beep();
 
-        const sliderMask = document.querySelector('.sliderMask');
-        if (!sliderMask) {
-            console.warn('找不到 class=sliderMask 的元素！');
-            return;
-        }
+        // console.log('偵測到驗證碼滑塊，嘗試自動拖拉...');
 
-        const sliderBtn = sliderMask.querySelector('.slider');
-        if (!sliderBtn) {
-            console.warn('在 .sliderMask 內找不到 .slider！');
-            return;
-        }
+        // const sliderMask = document.querySelector('.sliderMask');
+        // if (!sliderMask) {
+        //     console.warn('找不到 class=sliderMask 的元素！');
+        //     return;
+        // }
 
-        const sliderBar = document.querySelector('.sliderbg') || document.getElementById('sliderbg');
-        if (!sliderBar) {
-            console.warn('找不到 sliderbg 的元素！');
-            return;
-        }
-        const maskRect = sliderBar.getBoundingClientRect();
-        const targetX = maskRect.left + maskRect.width * 0.8;
+        // const sliderBtn = sliderMask.querySelector('.slider');
+        // if (!sliderBtn) {
+        //     console.warn('在 .sliderMask 內找不到 .slider！');
+        //     return;
+        // }
 
-        const sliderBtnRect = sliderBtn.getBoundingClientRect();
-        const startX = sliderBtnRect.left + sliderBtnRect.width / 2;
-        const startY = sliderBtnRect.top + sliderBtnRect.height / 2;
+        // const sliderBar = document.querySelector('.sliderbg') || document.getElementById('sliderbg');
+        // if (!sliderBar) {
+        //     console.warn('找不到 sliderbg 的元素！');
+        //     return;
+        // }
+        // const maskRect = sliderBar.getBoundingClientRect();
+        // const targetX = maskRect.left + maskRect.width * 0.8;
 
-        // 模擬拖拉：mousedown → mousemove → mouseup
-        sliderBtn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: startX, clientY: startY }));
-        await delay(50);
+        // const sliderBtnRect = sliderBtn.getBoundingClientRect();
+        // const startX = sliderBtnRect.left + sliderBtnRect.width / 2;
+        // const startY = sliderBtnRect.top + sliderBtnRect.height / 2;
 
-        const steps = 20;
-        for (let i = 1; i <= steps; i++) {
-            const currentX = startX + (targetX - startX) * (i / steps);
-            document.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: currentX, clientY: startY }));
-            await delay(20);
-        }
+        // // 模擬拖拉：mousedown → mousemove → mouseup
+        // sliderBtn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: startX, clientY: startY }));
+        // await delay(50);
 
-        document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, clientX: targetX, clientY: startY }));
-        console.log(`驗證碼滑塊已拖拉至 80% 位置 (x=${targetX.toFixed(1)})`);
+        // const steps = 20;
+        // for (let i = 1; i <= steps; i++) {
+        //     const currentX = startX + (targetX - startX) * (i / steps);
+        //     document.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: currentX, clientY: startY }));
+        //     await delay(20);
+        // }
+
+        // document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, clientX: targetX, clientY: startY }));
+        // console.log(`驗證碼滑塊已拖拉至 80% 位置 (x=${targetX.toFixed(1)})`);
 
         await delay(500);
     }
